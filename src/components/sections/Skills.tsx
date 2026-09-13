@@ -46,39 +46,43 @@ const CATEGORIES: Category[] = [
     border: "rgba(99,102,241,0.35)",
     textAccent: "#a78bfa",
     skills: [
-      { name: "Python", level: 4, icon: TerminalSquare },
-      { name: "JavaScript", level: 3, icon: Braces },
-      { name: "SQL", level: 3, icon: Database },
-      { name: "HTML", level: 4, icon: Globe },
-      { name: "CSS", level: 3, icon: Code2 },
-    ],
+  { name: "Java", level: 4, icon: TerminalSquare },
+  { name: "JavaScript", level: 3, icon: Braces },
+  { name: "SQL", level: 4, icon: Database },
+  { name: "Python", level: 3, icon: TerminalSquare },
+  { name: "HTML/CSS", level: 4, icon: Globe },
+],
   },
+
+
+  {
+  id: "frontend",
+  label: "Frontend",
+  accent: "rgba(139,92,246,0.10)",
+  border: "rgba(139,92,246,0.35)",
+  textAccent: "#8b5cf6",
+  skills: [
+    { name: "React", level: 3, icon: Code2 },
+    { name: "Next.js", level: 3, icon: Globe },
+    { name: "TypeScript", level: 2, icon: Braces },
+    { name: "Tailwind CSS", level: 4, icon: Code2 },
+  ],
+},
   {
     id: "backend",
-    label: "Backend & Systems",
+    label: "Backend Development",
     accent: "rgba(56,189,248,0.10)",
     border: "rgba(56,189,248,0.35)",
     textAccent: "#38bdf8",
     skills: [
-      { name: "Python Backend", level: 4, icon: Server },
-      { name: "Firebase", level: 3, icon: Flame },
-      { name: "MySQL", level: 3, icon: Database },
-      { name: "API Integration", level: 3, icon: Link2 },
+    { name: "Spring Boot", level: 2, icon: Server },
+    { name: "REST APIs", level: 3, icon: Link2 },
+    { name: "Firebase", level: 4, icon: Flame },
+    { name: "MySQL", level: 4, icon: Database },
+    { name: "Supabase", level: 3, icon: Database },
     ],
   },
-  {
-    id: "cloud",
-    label: "Cloud & DevOps",
-    accent: "rgba(52,211,153,0.10)",
-    border: "rgba(52,211,153,0.35)",
-    textAccent: "#34d399",
-    skills: [
-      { name: "Docker", level: 3, icon: Package },
-      { name: "Kubernetes", level: 3, icon: Boxes },
-      { name: "GitHub", level: 4, icon: FolderGit2 },
-      { name: "Git", level: 4, icon: GitBranch },
-    ],
-  },
+  
   {
     id: "tools",
     label: "Tools",
@@ -87,9 +91,9 @@ const CATEGORIES: Category[] = [
     textAccent: "#fbbf24",
     skills: [
       { name: "VS Code", level: 5, icon: Monitor },
-      { name: "Postman", level: 3, icon: Send },
+      { name: "Intellij IDEA", level: 3, icon: Send },
       { name: "Android Studio", level: 3, icon: Smartphone },
-      { name: "GitHub Desktop", level: 3, icon: FolderGit2 },
+      { name: "GitHub", level: 3, icon: FolderGit2 },
     ],
   },
   {
@@ -99,10 +103,10 @@ const CATEGORIES: Category[] = [
     border: "rgba(244,114,182,0.35)",
     textAccent: "#f472b6",
     skills: [
-      { name: "Next.js", level: 2, icon: Globe },
-      { name: "TypeScript", level: 2, icon: Braces },
-      { name: "AI APIs", level: 2, icon: Sparkles },
-      { name: "System Design", level: 2, icon: Network },
+      { name: "Spring Boot", level: 2, icon: Globe },
+      { name: "Hibernate/JPA", level: 2, icon: Braces },
+      { name: "System Design", level: 2, icon: Sparkles },
+      { name: "Microservices", level: 1, icon: Network },
     ],
   },
 ];
@@ -227,9 +231,9 @@ export default function Skills() {
           </p>
 
           <h2 className="text-4xl sm:text-5xl font-bold text-white leading-tight">
-            Technical skills &{" "}
+            Technical Expertise &{" "}
             <span className="bg-gradient-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent">
-              learning journey.
+              Continuous Learning
             </span>
           </h2>
         </motion.div>

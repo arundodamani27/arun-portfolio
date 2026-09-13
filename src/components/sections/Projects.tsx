@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const projects = [
   {
-    title: "SnapBridge",
+    title: "VanishlyShare",
     image: "/projects/snapbridge.png",
     tagline: "Instant temporary file sharing for seamless presentations.",
     description:
@@ -21,8 +21,8 @@ const projects = [
       "QRCode React",
     ],
     status: "Featured",
-    github: "https://github.com/arundodamani27/snapbridge",
-    live: "https://snapbridge.vercel.app",
+    github: "https://github.com/arundodamani27/vanishly",
+    live: "https://vanishly-share.vercel.app",
     featured: true,
   },
   {

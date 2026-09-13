@@ -225,12 +225,25 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [key]: v }));
 
   const handleSubmit = async () => {
-    if (!formData.name || !formData.email || !formData.message) return;
+  if (!formData.name || !formData.email || !formData.message) return;
+
+  try {
     setFormState("submitting");
-    // Simulate async send — replace with your actual API call
-    await new Promise((r) => setTimeout(r, 1800));
+
+    await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    });
+
     setFormState("success");
-  };
+  } catch (error) {
+    console.error(error);
+    setFormState("error");
+  }
+};
 
   const isValid = formData.name && formData.email && formData.message;
 

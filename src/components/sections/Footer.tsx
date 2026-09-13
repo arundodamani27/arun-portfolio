@@ -160,7 +160,7 @@ export default function Footer() {
               Get in touch
             </a>
             <a
-              href="/resume.pdf"
+              href="/arun_resume.pdf"
               download
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-slate-300 border border-white/[0.10] bg-white/[0.04] hover:bg-white/[0.08] hover:text-white hover:border-white/[0.18] transition-all duration-200"
             >

@@ -1,53 +1,71 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://arundodamani.tech"),
+  metadataBase: new URL("https://arundodamani.vercel.app"),
+
   title: {
-    default: "Arun Dodamani | Java Full Stack Developer",
+    default: "Arun Dodamani | Full Stack Developer",
     template: "%s | Arun Dodamani",
   },
+
   description:
-    "Arun Dodamani is an MCA student and Java Full Stack Developer skilled in Java, Spring Boot, React, SQL, Firebase, and cloud technologies.",
+    "Portfolio of Arun Dodamani, MCA student and aspiring full stack developer showcasing projects, hackathons, cloud engineering, and AI-powered applications.",
+
   keywords: [
     "Arun Dodamani",
-    "Java Developer",
     "Full Stack Developer",
+    "Python Developer",
+    "Next.js Developer",
+    "Portfolio Website",
     "MCA Student",
-    "Spring Boot",
-    "React",
-    "Portfolio",
+    "Hackathon Finalist",
+    "Cloud Developer",
+    "AI Developer",
   ],
+
+  authors: [{ name: "Arun Dodamani" }],
+  creator: "Arun Dodamani",
+
   openGraph: {
-    title: "Arun Dodamani",
-    description: "Java Full Stack Developer Portfolio",
-    url: "https://arundodamani.tech",
-    siteName: "Arun Dodamani",
+    title: "Arun Dodamani | Full Stack Developer",
+    description:
+      "Developer portfolio showcasing projects, hackathons, and engineering work.",
+    url: "https://arundodamani.vercel.app",
+    siteName: "Arun Portfolio",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Arun Portfolio Preview",
+      },
+    ],
+    locale: "en_US",
     type: "website",
   },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Arun Dodamani | Full Stack Developer",
+    description: "Developer portfolio of Arun Dodamani.",
+    images: ["/og-image.png"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
+
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }

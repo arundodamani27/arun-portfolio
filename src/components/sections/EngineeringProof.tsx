@@ -15,23 +15,24 @@ const metrics = [
     description: "Practical full-stack and systems-focused applications.",
     accent: "from-emerald-500 to-teal-500",
   },
-  {
-    value: "8.5",
-    label: "MCA CGPA",
-    description: "Strong academic consistency in computer applications.",
+ {
+  value: "8.5",
+  label: "Current SGPA",
+  description: "Maintaining strong academic performance throughout MCA.",
+
     accent: "from-sky-500 to-cyan-500",
   },
   {
-    value: "Python",
+    value: "Java",
     label: "Technical Focus",
-    description: "Backend systems, cloud engineering, and product development.",
+    description: "Java Full Stack, Spring Boot, Backend Systems & Cloud.",
     accent: "from-amber-500 to-orange-500",
   },
 ];
 
 const highlights = [
   {
-    title: "SnapBridge MVP",
+    title: "VanishlyShare",
     description:
       "Built a secure temporary file-sharing platform for fast classroom and presentation file transfer using QR-based sharing and access-code workflows.",
   },
@@ -45,21 +46,18 @@ const highlights = [
     description:
       "Developed a practical transport tracking web application focused on real-time route visibility and accessibility.",
   },
-  {
-    title: "Cloud & DevOps Learning",
-    description:
-      "Exploring Docker, Kubernetes, cloud systems, deployment workflows, and scalable backend architecture.",
-  },
-  {
-    title: "AI Exploration",
-    description:
-      "Actively learning AI-powered automation, APIs, and practical product integration opportunities.",
-  },
-  {
-    title: "Problem Solving",
-    description:
-      "Continuously strengthening logical reasoning, development workflows, and practical engineering thinking.",
-  },
+  
+  
+{
+  title: "HackToFuture 2026",
+  description:
+    "National Finalist (Top 41 out of 705+ teams) for building KubeHeal, a Kubernetes self-healing cloud architecture solution.",
+},
+{
+  title: "Java Full Stack Development",
+  description:
+    "Currently focused on Java, Spring Boot, REST APIs, PostgreSQL, and modern full-stack application development.",
+}
 ];
 
 export default function EngineeringProof() {

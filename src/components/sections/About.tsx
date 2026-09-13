@@ -108,32 +108,27 @@ const VALUES = [
   {
     icon: <CodeIcon />,
     title: "Problem Solving",
-    desc: "I enjoy solving technical challenges and building practical software solutions with clean and understandable code.",
+    desc: "Building efficient and maintainable software solutions through strong logical thinking and practical implementation.",
     glow: "rgba(99,102,241,0.08)",
   },
   {
     icon: <RocketIcon />,
-    title: "Fast Learning",
-    desc: "I actively learn new technologies in full-stack development, cloud engineering, and AI to improve my technical depth.",
+    title: "Java Development",
+    desc: "Focused on Java, OOP, SQL, Spring ecosystem, and backend engineering concepts.",
     glow: "rgba(139,92,246,0.08)",
   },
   {
     icon: <UsersIcon />,
-    title: "Product Thinking",
-    desc: "I like building software that solves real user problems instead of creating projects just for demonstration.",
+    title: "Leadership & Teamwork",
+    desc: "Led teams in hackathons and collaborated on projects while delivering solutions under deadlines.",
     glow: "rgba(56,189,248,0.08)",
   },
-  {
-    icon: <PuzzleIcon />,
-    title: "Systems Interest",
-    desc: "My HackToFuture experience strengthened my interest in cloud architecture, scalable systems, and backend engineering.",
-    glow: "rgba(52,211,153,0.08)",
-  },
+  
 ];
 
 const QUICK_FACTS = [
   { icon: <MapPinIcon />, text: "Mangaluru, Karnataka" },
-  { icon: <AcademicIcon />, text: "MCA • 8.7 CGPA" },
+  { icon: <AcademicIcon />, text: "MCA @ SJEC" },
 ];
 
 const containerVariants = {
@@ -190,9 +185,9 @@ export default function About() {
             animate={isInView ? "visible" : "hidden"}
           >
             <h2 className="text-4xl sm:text-5xl font-bold text-white leading-tight tracking-tight mb-6">
-              Building software with{" "}
+              Building software that{" "}
               <span className="bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
-                curiosity and purpose.
+                solves real-world problems.
               </span>
             </h2>
 
@@ -216,16 +211,18 @@ export default function About() {
             className="flex flex-col justify-center"
           >
             <p className="text-base text-slate-400 leading-relaxed mb-5">
-              I’m Arun, a first-year MCA student with a strong interest in Python
-              full-stack development, backend systems, cloud engineering, and
-              AI-powered automation.
-            </p>
+  I&apos;m Arun Dodamani, an MCA student at St. Joseph Engineering College,
+  Mangaluru. I enjoy building scalable software solutions using Java,
+  SQL, modern web technologies, and cloud platforms.
+</p>
 
-            <p className="text-base text-slate-500 leading-relaxed">
-              My journey includes building practical projects like SnapBridge and
-              BusTracker, and becoming a National Finalist at HackToFuture 2026,
-              where I worked on a Kubernetes-based self-healing system.
-            </p>
+<p className="text-base text-slate-500 leading-relaxed">
+  My journey includes developing projects such as Attendax and
+  DropBridge, while continuously exploring backend development,
+  system design, DevOps, and AI-powered applications. I am passionate
+  about transforming ideas into practical products that solve real-world
+  problems.
+</p>
           </motion.div>
         </div>
 
@@ -285,11 +282,10 @@ export default function About() {
           }}
         >
           <p className="text-white font-semibold text-[15px] mb-1">
-            Open to internships, hackathons, and developer collaborations.
+            Open to software development internships, hackathons, and collaborative projects.
           </p>
           <p className="text-slate-500 text-sm">
-            Especially interested in Python backend development, cloud systems,
-            and AI-driven applications.
+            Especially interested in Java backend development.
           </p>
         </motion.div>
       </div>

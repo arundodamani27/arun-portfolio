@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
@@ -61,12 +62,12 @@ const socialLinks = [
 ];
 
 const techBadges = [
-  "Python",
-  "JavaScript",
+  "Java",
+  "Spring Boot",
   "SQL",
-  "Docker",
-  "Kubernetes",
-  "MySQL",
+  "Next.js",
+  "React",
+  "Supabase",
 ];
 
 const containerVariants = {
@@ -143,7 +144,7 @@ export default function Hero() {
           >
             Hi, I&apos;m{" "}
             <span className="bg-gradient-to-r from-violet-400 via-sky-400 to-emerald-400 bg-clip-text text-transparent">
-              Arun Dodamani
+              Arun
             </span>
           </motion.h1>
 
@@ -151,17 +152,18 @@ export default function Hero() {
             variants={itemVariants}
             className="mt-6 text-2xl text-slate-300"
           >
-            Aspiring Python Full Stack Developer & Hackathon Finalist
+            Java Full Stack Developer
           </motion.p>
 
           <motion.p
             variants={itemVariants}
             className="mt-6 text-lg text-slate-400 max-w-xl leading-relaxed"
           >
-            I’m a final-year MCA student passionate about Python full-stack
-            development, scalable applications, cloud engineering, and
-            AI-powered automation. I enjoy building practical products that
-            solve real-world problems.
+           I&apos;m an MCA student at St. Joseph Engineering College and an aspiring Java Full Stack Developer.
+
+I build scalable web applications using Java, SQL, Next.js, and cloud technologies. Recently, I led a team to become a National Finalist at HackToFuture 2026, ranking among the Top 41 teams nationwide.
+
+My goal is to create impactful software products that solve real-world problems.
           </motion.p>
 
           <motion.div
@@ -178,41 +180,44 @@ export default function Hero() {
             ))}
           </motion.div>
 
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-wrap gap-4 mt-10"
-          >
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-semibold"
-            >
-              View My Work
-              <ArrowRightIcon />
-            </a>
+          
 
-            <a
-              href="/resume.pdf"
-              download
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:text-white"
-            >
-              <DownloadIcon />
-              Resume
-            </a>
-          </motion.div>
+            
+            <motion.div
+  variants={itemVariants}
+  className="flex flex-wrap gap-4 mt-10"
+>
+  <a
+    href="#projects"
+    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-semibold hover:opacity-90 transition"
+  >
+    View My Work
+    <ArrowRightIcon />
+  </a>
+
+  <a
+    href="/arun_resume.pdf"
+    download
+    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:text-white transition"
+  >
+    <DownloadIcon />
+    Resume
+  </a>
+</motion.div>
 
           <motion.div variants={itemVariants} className="flex gap-4 mt-10">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-400 hover:text-white"
-              >
-                {social.icon}
-              </a>
-            ))}
-          </motion.div>
+  {socialLinks.map((social) => (
+    <a
+      key={social.label}
+      href={social.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-400 hover:text-white transition"
+    >
+      {social.icon}
+    </a>
+  ))}
+</motion.div>
         </motion.div>
 
         {/* Right Card */}
@@ -222,30 +227,25 @@ export default function Hero() {
           transition={{ delay: 0.4 }}
           className="hidden lg:block w-[340px]"
         >
-          <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 font-mono text-sm">
-            <p className="text-slate-500">// about me</p>
-            <p className="mt-4 text-slate-300">name: "arun dodamani"</p>
-            <p className="text-slate-300">role: "Python Full Stack"</p>
-            <p className="text-slate-300">hackathon: "Top 41 Finalist"</p>
-            <p className="text-slate-300">focus: "Cloud & Web Apps"</p>
-            <p className="text-slate-300">available: true</p>
+          {/* Profile Photo */}
+          <div className="relative w-80 h-80 mx-auto mb-6">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-400 via-sky-400 to-emerald-400 p-[3px]">
+              <div className="w-full h-full rounded-full bg-[#080B10] p-1">
+                <div className="relative w-full h-full rounded-full overflow-hidden">
+                  <Image
+                    src="/profile.png"
+                    alt="Arun"
+                    fill
+                    sizes="220px"
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 mt-4">
-            {[
-              { value: "Top 41", label: "HackToFuture" },
-              { value: "8.5", label: "MCA CGPA" },
-              { value: "2+", label: "Projects" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-white/10 bg-white/5 p-4 text-center"
-              >
-                <p className="text-white font-bold">{item.value}</p>
-                <p className="text-xs text-slate-500">{item.label}</p>
-              </div>
-            ))}
-          </div>
+          
         </motion.div>
       </motion.div>
     </section>
