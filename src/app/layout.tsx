@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://arundodamani.vercel.app"),
-
+ metadataBase: new URL('https://arundodamani.tech'),
+alternates: {
+    canonical: '/',
+  },
   title: {
-    default: "Arun Dodamani | Full Stack Developer",
-    template: "%s | Arun Dodamani",
+    default: "Arun | Full Stack Developer",
+    template: "%s | Arun",
   },
 
   description:
-    "Portfolio of Arun Dodamani, MCA student and aspiring full stack developer showcasing projects, hackathons, cloud engineering, and AI-powered applications.",
+    "Portfolio of Arun, MCA student and aspiring full stack developer showcasing projects, hackathons, cloud engineering, and AI-powered applications.",
 
   keywords: [
     "Arun Dodamani",
@@ -24,14 +26,14 @@ export const metadata: Metadata = {
     "AI Developer",
   ],
 
-  authors: [{ name: "Arun Dodamani" }],
-  creator: "Arun Dodamani",
+  authors: [{ name: "Arun" }],
+  creator: "Arun",
 
   openGraph: {
-    title: "Arun Dodamani | Full Stack Developer",
+    title: "Arun | Full Stack Developer",
     description:
       "Developer portfolio showcasing projects, hackathons, and engineering work.",
-    url: "https://arundodamani.vercel.app",
+    url: "https://arundodamani.tech",
     siteName: "Arun Portfolio",
     images: [
       {
@@ -47,8 +49,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Arun Dodamani | Full Stack Developer",
-    description: "Developer portfolio of Arun Dodamani.",
+    title: "Arun | Full Stack Developer",
+    description: "Developer portfolio of Arun.",
     images: ["/og-image.png"],
   },
 
