@@ -1,288 +1,158 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
+import { ArrowUpRight, Reveal, Section, TagList } from "@/components/ui/Section";
 
-const projects = [
+interface Project {
+  title: string;
+  image?: string;
+  tagline: string;
+  description: string;
+  tech: string[];
+  status: string;
+  github?: string;
+  live?: string;
+  featured?: boolean;
+}
+
+// Leave github / live / image undefined until they exist; the UI hides them.
+const projects: Project[] = [
   {
     title: "VanishlyShare",
     image: "/projects/snapbridge.png",
-    tagline: "Instant temporary file sharing for seamless presentations.",
+    tagline: "Zero-login file & text sharing across devices.",
     description:
-      "A modern file-sharing web application built to solve classroom and presentation delays by enabling instant secure file transfer using access codes and QR-based sharing without login friction.",
-    tech: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "Vercel",
-      "React Dropzone",
-      "QRCode React",
-    ],
+      "A platform for temporary file and text sharing using access codes and QR codes. File upload and retrieval run on Next.js API routes and Supabase Storage with access tracking and manual deletion, while PostgreSQL manages sharing metadata, access status, and expiration. The responsive interface includes file validation and temporary access controls.",
+    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel"],
     status: "Featured",
     github: "https://github.com/arundodamani27/vanishly",
     live: "https://vanishly-share.vercel.app",
     featured: true,
   },
   {
+    title: "PRAGATI",
+    tagline: "Performance Based Appraisal System (PBAS Rev. 3.0) used by SJEC faculty.",
+    description:
+      "Contributing to the development and enhancement of an existing web-based faculty appraisal system. Implementing Category 3 workflows for score entry, reviewer comments, and multi-stage approval tracking; managing appraisal records, claimed and approved scores, and evaluator-specific statuses; and building role-specific evaluation and approval workflows for the HOD, Dean of Student Welfare, and Principal.",
+    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
+    status: "In development · Institutional",
+  },
+  {
     title: "KubeHeal",
-    image: "/projects/kubeheal.png",
     tagline: "AI-assisted Kubernetes self-healing system.",
     description:
       "Built during HackToFuture 2026, KubeHeal focuses on detecting Kubernetes pod failures and enabling automated recovery workflows. This project helped our team become National Finalists (Top 41 among 705+ teams).",
-    tech: [
-      "Python",
-      "Docker",
-      "Kubernetes",
-      "Cloud Systems",
-      "Automation",
-    ],
+    tech: ["Python", "Docker", "Kubernetes", "Cloud Systems", "Automation"],
     status: "Hackathon Finalist",
-    github: "#",
-    live: "#",
-    featured: false,
   },
   {
     title: "BusTracker",
-    image: "/projects/bustracker.png",
     tagline: "Real-time bus tracking web application.",
     description:
       "A practical transport tracking solution designed to help users monitor bus movement and route information through a clean and accessible web interface.",
-    tech: [
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "Firebase",
-      "Real-time Data",
-    ],
+    tech: ["JavaScript", "HTML", "CSS", "Firebase", "Real-time Data"],
     status: "Completed",
-    github: "#",
-    live: "#",
-    featured: false,
   },
 ];
 
-function BrowserPreview({
-  image,
-  title,
-}: {
-  image: string;
-  title: string;
-}) {
-  return (
-    <div className="w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-      {/* Browser top bar */}
-      <div className="h-10 border-b border-white/10 flex items-center px-4 gap-2 bg-black/90">
-        <div className="w-3 h-3 rounded-full bg-red-500" />
-        <div className="w-3 h-3 rounded-full bg-yellow-500" />
-        <div className="w-3 h-3 rounded-full bg-green-500" />
-      </div>
+function ProjectLinks({ project }: { project: Project }) {
+  const links = [
+    project.live && { label: "Live demo", href: project.live },
+    project.github && { label: "Source code", href: project.github },
+  ].filter(Boolean) as { label: string; href: string }[];
 
-      {/* Image */}
-      <div className="relative aspect-[16/10] bg-black">
-        <Image
-          src={image}
-          alt={title}
-          fill
-          className="object-cover object-top transition duration-500 hover:scale-105"
-        />
-      </div>
+  if (!links.length) return null;
+  return (
+    <div className="flex flex-wrap gap-6">
+      {links.map((l) => (
+        <a
+          key={l.label}
+          href={l.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link-underline inline-flex items-center gap-1 text-sm text-ink"
+        >
+          {l.label}
+          <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+        </a>
+      ))}
     </div>
   );
 }
 
 export default function Projects() {
-  const featuredProject = projects.find((p) => p.featured);
-  const otherProjects = projects.filter((p) => !p.featured);
+  const featured = projects.find((p) => p.featured);
+  const others = projects.filter((p) => !p.featured);
 
   return (
-    <section
+    <Section
       id="projects"
-      className="relative py-28 sm:py-36 bg-[#080B10] overflow-hidden"
+      index="03"
+      label="Selected work"
+      title={
+        <>
+          Real projects &amp; <em className="text-muted">engineering work.</em>
+        </>
+      }
+      intro="A showcase of practical full-stack applications, hackathon projects, and real-world engineering solutions."
     >
-      {/* Background glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle at center, rgba(99,102,241,0.08), transparent 60%)",
-        }}
-      />
-
-      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-14"
-        >
-          <div className="flex items-center gap-3 mb-5">
-            <span className="h-px w-8 bg-indigo-500/60" />
-            <span className="text-xs font-semibold tracking-widest uppercase text-indigo-400">
-              Projects
-            </span>
-          </div>
-
-          <h2 className="text-4xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
-            Real projects &{" "}
-            <span className="bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent">
-              engineering work.
-            </span>
-          </h2>
-
-          <p className="mt-5 text-slate-400 max-w-2xl leading-relaxed">
-            A showcase of practical full-stack applications, hackathon projects,
-            and real-world engineering solutions.
-          </p>
-        </motion.div>
-
-        {/* Featured Project */}
-        {featuredProject && (
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl overflow-hidden mb-10"
-          >
-            <div className="grid lg:grid-cols-2 gap-0">
-              {/* Left */}
-              <div className="p-8 lg:p-10 flex flex-col justify-center">
-                <span className="inline-flex w-fit px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30 mb-5">
-                  Featured Project
-                </span>
-
-                <h3 className="text-3xl sm:text-4xl font-bold text-white mb-3">
-                  {featuredProject.title}
-                </h3>
-
-                <p className="text-violet-300 font-medium mb-4">
-                  {featuredProject.tagline}
-                </p>
-
-                <p className="text-slate-400 leading-relaxed mb-6">
-                  {featuredProject.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {featuredProject.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 rounded-lg text-xs bg-white/[0.04] border border-white/10 text-slate-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+      {featured && (
+        <Reveal>
+          <article className="group">
+            {featured.image && (
+              <a
+                href={featured.live ?? featured.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block overflow-hidden rounded-sm border border-line bg-paper-2"
+                aria-label={`Open ${featured.title}`}
+              >
+                <div className="relative aspect-[16/9]">
+                  <Image
+                    src={featured.image}
+                    alt={`${featured.title} screenshot`}
+                    fill
+                    sizes="(min-width: 1024px) 860px, 100vw"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  />
                 </div>
-
-                <div className="flex gap-4">
-                  <a
-                    href={featuredProject.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-semibold hover:scale-105 transition"
-                  >
-                    Live Demo
-                  </a>
-
-                  <a
-                    href={featuredProject.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 hover:text-white hover:bg-white/[0.06] transition"
-                  >
-                    Source Code
-                  </a>
-                </div>
+              </a>
+            )}
+            <div className="mt-8 grid gap-6 md:grid-cols-[1fr_1.2fr] md:gap-12">
+              <div>
+                <p className="label text-accent">{featured.status}</p>
+                <h3 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">{featured.title}</h3>
+                <p className="mt-3 text-ink-2">{featured.tagline}</p>
               </div>
-
-              {/* Right */}
-              <div className="hidden lg:flex items-center justify-center p-8">
-                <BrowserPreview
-                  image={featuredProject.image}
-                  title={featuredProject.title}
-                />
+              <div className="space-y-6">
+                <p className="leading-relaxed text-muted">{featured.description}</p>
+                <TagList items={featured.tech} />
+                <ProjectLinks project={featured} />
               </div>
             </div>
-          </motion.div>
-        )}
+          </article>
+        </Reveal>
+      )}
 
-        {/* Other Projects */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {otherProjects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-              }}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-7 hover:border-white/20 hover:-translate-y-1 transition"
-            >
-              <span className="inline-flex px-3 py-1 rounded-full text-xs font-medium bg-white/[0.04] border border-white/10 text-slate-400 mb-4">
-                {project.status}
-              </span>
-
-              <div className="relative w-full h-[200px] rounded-xl overflow-hidden border border-white/10 mb-6 bg-black">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-contain p-2 transition duration-500 hover:scale-105"
-                />
+      <div className="mt-20 border-t border-line">
+        {others.map((p, i) => (
+          <Reveal key={p.title} delay={i * 0.05}>
+            <article className="grid gap-4 border-b border-line py-10 md:grid-cols-[60px_1fr_1.2fr] md:gap-10">
+              <span className="label pt-2 text-faint">0{i + 2}</span>
+              <div>
+                <p className="label text-accent">{p.status}</p>
+                <h3 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">{p.title}</h3>
+                <p className="mt-2 text-ink-2">{p.tagline}</p>
               </div>
-
-              <h3 className="text-2xl font-bold text-white mb-2">
-                {project.title}
-              </h3>
-
-              <p className="text-sky-300 text-sm font-medium mb-4">
-                {project.tagline}
-              </p>
-
-              <p className="text-slate-400 leading-relaxed mb-6">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1 rounded-lg text-xs bg-white/[0.04] border border-white/10 text-slate-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
+              <div className="space-y-5">
+                <p className="leading-relaxed text-muted">{p.description}</p>
+                <TagList items={p.tech} />
+                <ProjectLinks project={p} />
               </div>
-
-              <div className="flex gap-4">
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-indigo-300 hover:text-white transition"
-                >
-                  Live →
-                </a>
-
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-400 hover:text-white transition"
-                >
-                  GitHub →
-                </a>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -7,19 +7,22 @@ import EngineeringProof from "@/components/sections/EngineeringProof";
 import Education from "@/components/sections/Education";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
+import { MotionProvider } from "@/components/ui/Section";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <MotionProvider>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <EngineeringProof />
-      <Education />
-      <Contact />
+      <main className="min-h-screen bg-paper text-ink">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <EngineeringProof />
+        <Education />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </MotionProvider>
   );
 }
